@@ -4,10 +4,12 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.4",
+]
 [dependency-groups]
 dev = [
-    "fastapi[standerd]>=0.168.4",
-    "mypy[standerd]>=2.5.0",
-    "pytest[standerd]>=9.2.0",
-    "ruff[standerd]>=0.17.8",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]

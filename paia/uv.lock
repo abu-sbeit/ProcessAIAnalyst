@@ -1112,17 +1112,23 @@ version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
     { name = "fastapi", extra = ["standard"] },
+]
+
+[package.dev-dependencies]
+dev = [
     { name = "mypy" },
     { name = "pytest" },
     { name = "ruff" },
 ]
 
 [package.metadata]
-requires-dist = [
-    { name = "fastapi", extras = ["standard", "standerd"], specifier = ">=0.168.4" },
-    { name = "mypy", extras = ["standerd"], specifier = ">=2.5.0" },
-    { name = "pytest", extras = ["standerd"], specifier = ">=9.2.0" },
-    { name = "ruff", extras = ["standerd"], specifier = ">=0.17.8" },
+requires-dist = [{ name = "fastapi", extras = ["standard"], specifier = ">=0.168.4" }]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=2.5.0" },
+    { name = "pytest", specifier = ">=9.2.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
 ]
 
 [[package]]
