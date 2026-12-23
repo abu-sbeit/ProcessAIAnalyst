@@ -1,0 +1,15 @@
+[project]
+name = "paia"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.168.4",
+]
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
