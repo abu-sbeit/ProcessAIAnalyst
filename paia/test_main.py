@@ -1,7 +1,5 @@
 from fastapi.testclient import TestClient
 from main import app
-from pydantic import BaseModel
-
 
 client = TestClient(app)
 
