@@ -5,10 +5,10 @@ services:
       - "80:80"
 
   db:
-    image: postgres:latest
+    image: postgres:19
     environment:
       POSTGRES_USER: user
-      POSTGRES_PASSWARD: pass 
+      POSTGRES_PASSWORD: pass 
       POSTGRES_DB: mydb
     volumes:
       - postgres_data:/var/lib/postgresql

@@ -1,15 +1,11 @@
-# Use an official slim Python runtime as a parent image
-FROM python:3.12-slim
-
-# Copy the uv and uvx binaries from the official Astral image
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
-
-WORKDIR /paia
-
-COPY /paia/pyproject.toml /paia/uv.lock ./
-
+FROM python:3.12-slim AS builder
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/
+WORKDIR /app
+COPY paia/pyproject.toml paia/uv.lock ./
 RUN uv sync --frozen --no-cache --no-dev
+COPY paia/ .
 
-COPY . .
-
-CMD ["/paia/.venv/bin/fastapi", "run", "paia/main.py", "--port", "80", "--host", "0.0.0.0"]
+FROM python:3.12-slim
+WORKDIR /app
+COPY --from=builder /app /app
+CMD ["/app/.venv/bin/fastapi", "run", "main.py", "--host", "0.0.0.0", "--port", "80"]
