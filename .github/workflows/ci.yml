@@ -6,6 +6,9 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    defaults:
+      run: 
+        working-directory: paia
     steps:
       - name: load code 
         uses: actions/checkout@v4
